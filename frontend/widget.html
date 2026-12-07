@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN" class="widget-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self'">
+  <title>接着做 · 桌面小窗</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/widget.css">
+  <script type="module" src="/widget.js"></script>
+</head>
+<body class="widget">
+  <main>
+    <header class="widget-header">
+      <div class="widget-grip"><strong>接着做</strong></div>
+      <button type="button" class="widget-toggle" id="toggle-details" aria-controls="widget-details" aria-expanded="false" title="展开任务详情">⌄</button>
+      <p id="widget-summary">正在载入…</p>
+    </header>
+    <div id="widget-details" hidden>
+      <section class="widget-focus" aria-labelledby="active-label">
+        <h1 id="active-label">正在载入</h1>
+        <p id="active-title" hidden></p>
+        <p id="active-detail" hidden></p>
+      </section>
+      <div class="widget-controls">
+        <label for="widget-opacity">不透明度 <output id="opacity-value" for="widget-opacity">85%</output></label>
+        <input type="range" id="widget-opacity" min="30" max="100" value="85" disabled>
+        <button type="button" class="button secondary" id="open-queue">打开任务队列 ↗</button>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+      <section class="panel widget-waiting" id="resume-panel" aria-labelledby="resume-heading" hidden>
+        <div class="panel-heading"><h2 id="resume-heading">待继续</h2></div>
+        <ul id="resume-list"></ul>
+        <form id="resume-switch" hidden>
+          <p id="resume-switch-label"></p>
+          <label>当前任务的续做备注<textarea name="note" maxlength="500"></textarea></label>
+          <button class="button primary" type="submit">确认切换</button>
+          <button class="button subtle" id="resume-cancel" type="button">取消</button>
+        </form>
+      </section>
+      <section class="panel widget-waiting" aria-labelledby="waiting-heading">
+        <div class="panel-heading">
+          <h2 id="waiting-heading">等待与卡住</h2>
+          <span class="count" id="waiting-count" aria-live="polite" hidden></span>
+        </div>
+        <ul id="waiting-list" hidden></ul>
+        <p id="waiting-empty" class="muted" hidden>暂无等待或卡住的任务</p>
+      </section>
+      <section class="panel widget-waiting" id="agent-panel" aria-labelledby="agent-heading" hidden>
+        <div class="panel-heading"><h2 id="agent-heading">Agent</h2></div>
+        <ul id="agent-list"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

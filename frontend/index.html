@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self'">
+  <title>接着做</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside class="rail">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">↪</span>
+      <div><strong>接着做</strong><small>任务跟进与专注</small></div>
+    </div>
+    <nav aria-label="主导航">
+      <button type="button" class="nav-item selected" data-view="today" aria-current="page"><span aria-hidden="true">◷</span> 今天</button>
+      <button type="button" class="nav-item" data-view="queue"><span aria-hidden="true">▥</span> 任务队列 <b id="queue-count" hidden></b></button>
+      <button type="button" class="nav-item" data-view="all"><span aria-hidden="true">▤</span> 全部任务</button>
+      <button type="button" class="nav-item" data-view="waiting"><span aria-hidden="true">◇</span> 待跟进 <b id="nav-count" hidden></b></button>
+    </nav>
+    <button type="button" class="nav-item settings" data-action="settings"><span aria-hidden="true">⚙</span> 设置</button>
+  </aside>
+  <main>
+    <header class="page-header">
+      <div><p id="today-date" class="eyebrow"></p><h1 id="page-title">今天</h1></div>
+      <div class="actions">
+        <button type="button" class="button secondary" data-action="widget">桌面小窗</button>
+        <button id="create-task" class="button primary" data-action="create"><span aria-hidden="true">＋</span> 新建任务</button>
+      </div>
+    </header>
+    <div id="error" class="error" role="alert" hidden></div>
+    <div id="content" aria-live="off"><p class="muted">正在载入任务…</p></div>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form id="dialog-form">
+      <header><h2 id="dialog-title"></h2><button type="button" id="close-dialog" class="icon-button" aria-label="关闭">×</button></header>
+      <div id="form-fields"></div>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+      <footer><button type="button" class="button secondary" id="cancel-dialog">取消</button><button type="submit" class="button primary" id="submit-dialog">保存</button></footer>
+    </form>
+  </dialog>
+  <template id="today-layout">
+    <section class="focus" aria-labelledby="focus-title">
+      <div class="focus-copy">
+        <p class="focus-label"><i></i><span id="focus-label"></span></p>
+        <h2 id="focus-title"></h2>
+        <p id="focus-description"></p>
+        <div class="actions" id="focus-actions"></div>
+      </div>
+      <div class="dial" id="dial">
+        <div class="dial-inner"><span class="dial-value" id="dial-value"></span><small id="dial-label"></small></div>
+      </div>
+    </section>
+    <div class="columns">
+      <section class="panel" aria-labelledby="today-heading">
+        <div class="panel-heading"><div class="section-icon" aria-hidden="true">↗</div><h2 id="today-heading">今日任务</h2><span class="count" id="today-count"></span></div>
+        <div id="today-list" class="task-groups"></div>
+        <form id="quick-add" class="quick-add"><label class="sr-only" for="quick-title">快速添加长期任务</label><input id="quick-title" name="title" maxlength="160" required autocomplete="off" placeholder="快速添加长期任务"><button class="icon-button" type="submit" aria-label="添加任务">＋</button></form>
+      </section>
+      <section class="panel" aria-labelledby="waiting-heading">
+        <div class="panel-heading"><div class="section-icon waiting-icon" aria-hidden="true">◇</div><h2 id="waiting-heading">待跟进</h2><span class="count" id="waiting-count"></span></div>
+        <div id="waiting-list"></div>
+      </section>
+    </div>
+  </template>
+</body>
+</html>
